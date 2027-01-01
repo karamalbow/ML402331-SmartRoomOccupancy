@@ -1,2 +1,2 @@
-GitHub URL PENDING — insert the team's approved shared repository URL here.
-Create an empty private repository under the team's account. From the local repository run git remote add origin <URL> then git push -u origin HEAD after review. Invite teammates and instructor as required. Update each ZIP before submission.
+https://github.com/karamalbow/ML402331-SmartRoomOccupancy
+Private repository. Collaborator access pending verified handles.

@@ -37,7 +37,8 @@ def page(title,left,right):
         for part in body.split("|"):
             h=para(x,h,248,part,10.7 if n==4 else 11.4)
         H=max(H,h)
-    label(40,818,"AUM   /   IoT Machine Learning                                             Instructor approval pending    •    GitHub URL pending",9)
+    label(40,818,"Instructor approval pending    /    https://github.com/karamalbow/ML402331-SmartRoomOccupancy",9)
+    c.linkURL("https://github.com/karamalbow/ML402331-SmartRoomOccupancy",(155,20,510,35))
 def note(title,body):
     global H
     label(40,H+14,title,11,"Helvetica-Bold",teal)
@@ -114,7 +115,7 @@ for n,count in enumerate([2,3,3,6],1):
         note("Dataset choice","[1] "+source+". The public archive exceeds 5,000 rows, preserves sensor timing and provides direct count labels. Replaying the original rows permits repeatable demonstrations without purchasing equipment or collecting new images.")
         note("Plan and constraints",split+" Seek instructor approval in Phase 1. A Python CSV player will preserve order while compressing time. Streamlit will display estimates beside recorded counts.")
         finish()
-        page("Related projects and feasibility",works1+"|<b>Implementation.</b> Python, pandas and scikit-learn run the starter model. The notebook uses the same script as the local repository. GitHub sharing is pending.",works2)
+        page("Related projects and feasibility",works1+"|<b>Implementation.</b> Python, pandas and scikit-learn run the starter model. The notebook uses the same script as the local repository. The repository is private. Collaborator access is pending.",works2)
         regression()
         note("Starter experiment",f"Fit ordinary least squares to standardized December readings. The January mean absolute error is {reg['OLS'][0]:.3f} people. Squaring errors gives large misses extra weight. A real-valued prediction can fall outside 0 to 3, making this a diagnostic rather than a count display.")
         note("Evaluation plan",cv+" Freeze comparisons before inspecting January. Record inference time, serialized size and errors as well as accuracy.")

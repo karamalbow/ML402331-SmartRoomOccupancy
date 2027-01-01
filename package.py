@@ -15,9 +15,22 @@ for n in range(1,5):
     def md(s): add("markdown",s)
     md(f"""# SmartRoom · Phase {n}
 Karam Albow 2320106 and Ahmad Hammad 2320067 • Software-only, approval pending.
-Open the extracted folder. On Colab upload room.csv, train.py and stream.py to Files. Use a fresh Python runtime.
+https://github.com/karamalbow/ML402331-SmartRoomOccupancy
+Run all cells in a fresh Colab runtime. The setup cell carries a compressed copy of the source CSV and both Python files.
 AI assistance is described in README.md. Verify the analysis before submission.
 Data by Singh and Chaudhari, UCI, CC BY 4.0 https://doi.org/10.24432/C5P605""")
+    import base64,zlib
+    payload={f:base64.b64encode(zlib.compress(Path(f).read_bytes())).decode() for f in ("room.csv","stream.py","train.py")}
+    md("## Offline setup • restore the exact public data and scripts in a temporary directory")
+    code("""import os, tempfile, base64, zlib, hashlib, sys
+from pathlib import Path
+work = Path(tempfile.mkdtemp(prefix='smartroom_'))
+os.chdir(work)
+sys.path.insert(0,str(work))
+for name, data in """ + repr(payload) + """.items():
+    Path(name).write_bytes(zlib.decompress(base64.b64decode(data)))
+assert hashlib.sha256(Path('room.csv').read_bytes()).hexdigest() == 'c090ee5c94b61762bfec9d22767864490b51030f98cca030f02822468db25d9c'
+print('Verified UCI data',work)""")
     code("""import sys, subprocess, json
 from pathlib import Path
 from IPython.display import Image, display
