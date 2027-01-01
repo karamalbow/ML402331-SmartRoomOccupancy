@@ -1,0 +1,4 @@
+*.csv -text
+*.pkl binary
+*.png binary
+*.pdf binary
